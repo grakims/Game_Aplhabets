@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alphabet Game</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to bottom, #6ec6ff, #b3e5fc);
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 90px;
+      margin-top: 40px;
+      color: #fff;
+    }
+
+    #image {
+      width: 150px;
+      margin: 20px;
+    }
+
+    .options {
+      margin-top: 20px;
+    }
+
+    button {
+      font-size: 28px;
+      padding: 15px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 15px;
+      background-color: #ff9800;
+      color: white;
+      transition: 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.9);
+    }
+
+    #score {
+      font-size: 22px;
+      margin-top: 10px;
+      color: #fff;
+    }
+
+    #message {
+      font-size: 26px;
+      margin-top: 10px;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1 id="question">A</h1>
+<img id="image" src="" />
+
+<div class="options">
+  <button onclick="checkAnswer(this)">a</button>
+  <button onclick="checkAnswer(this)">b</button>
+  <button onclick="checkAnswer(this)">c</button>
+</div>
+
+<div id="score">Score: 0</div>
+<div id="message"></div>
+
+<audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+let data = {
+  A: { img: "https://via.placeholder.com/150?text=🍎" },
+  B: { img: "https://via.placeholder.com/150?text=🐝" },
+  C: { img: "https://via.placeholder.com/150?text=🐱" },
+  D: { img: "https://via.placeholder.com/150?text=🐶" },
+  E: { img: "https://via.placeholder.com/150?text=🥚" }
+};
+
+let letters = Object.keys(data);
+let score = 0;
+let correctAnswer = "";
+
+function newQuestion() {
+  let randomLetter = letters[Math.floor(Math.random() * letters.length)];
+  document.getElementById("question").innerText = randomLetter;
+
+  correctAnswer = randomLetter.toLowerCase();
+  document.getElementById("image").src = data[randomLetter].img;
+
+  let options = [correctAnswer];
+
+  while (options.length < 3) {
+    let rand = letters[Math.floor(Math.random() * letters.length)].toLowerCase();
+    if (!options.includes(rand)) {
+      options.push(rand);
+    }
+  }
+
+  options.sort(() => Math.random() - 0.5);
+
+  let buttons = document.querySelectorAll("button");
+  buttons.forEach((btn, i) => {
+    btn.innerText = options[i];
+  });
+}
+
+function checkAnswer(btn) {
+  if (btn.innerText === correctAnswer) {
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+    document.getElementById("message").innerText = "✅ Correct!";
+    document.getElementById("correctSound").play();
+    newQuestion();
+  } else {
+    document.getElementById("message").innerText = "❌ Try Again!";
+    document.getElementById("wrongSound").play();
+  }
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
